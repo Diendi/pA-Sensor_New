@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{57043833-49B4-4BBF-BA1F-85CFF007863F}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>pA_Sensor</RootNamespace>
+    <AssemblyName>pA Sensor</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>C:\Users\Musil\Desktop\testdata\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>92214BBDA5E8342CCDC225AAF9DF765927E6CA53</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>pA Sensor_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Model\Communication\CommunicationCoordinator\NullCoordinator.cs" />
+    <Compile Include="Model\Communication\CommunicationCoordinator\TcpCoordinator.cs" />
+    <Compile Include="Model\Communication\CommunicationCoordinator\UdpCoordinator.cs" />
+    <Compile Include="Model\Communication\Ethernet\TcpByteReceiver.cs" />
+    <Compile Include="Model\Communication\Ethernet\UdpByteReceiver.cs" />
+    <Compile Include="Model\Communication\SerialParser\AutoDetectTcpDataParser.cs" />
+    <Compile Include="Model\Communication\SerialParser\BinaryDataParser.cs" />
+    <Compile Include="Presenter\ConfigurationUtils\ConfigurationMapper.cs" />
+    <Compile Include="Model\PowerSupply\IPowerSupply.cs" />
+    <Compile Include="Model\PowerSupply\MatsusadaPowerSupplyBase.cs" />
+    <Compile Include="Model\PowerSupply\MatsusadaPowerSupplyMock.cs" />
+    <Compile Include="Model\PowerSupply\PowerSupplyElement.cs" />
+    <Compile Include="Model\Sensor\ISensorManager.cs" />
+    <Compile Include="Model\Sensor\SensorConfiguration.cs" />
+    <Compile Include="Model\Sensor\SensorManager.cs" />
+    <Compile Include="Model\Sensor\SensorMeasurement.cs" />
+    <Compile Include="Model\Sensor\SensorMeasurementUtils.cs" />
+    <Compile Include="Model\Communication\CommunicationCoordinator\ICommunicationCoordinator.cs" />
+    <Compile Include="Model\Communication\SerialParser\AsciiDataParser.cs" />
+    <Compile Include="Model\Communication\SerialParser\CommandParser.cs" />
+    <Compile Include="Model\Communication\SerialParser\DataParserBase.cs" />
+    <Compile Include="Model\Communication\SerialParser\IDataParser.cs" />
+    <Compile Include="Model\Communication\SerialParser\TcpMeasurementDataParser.cs" />
+    <Compile Include="Model\Interfaces\IHasSessionGuid.cs" />
+    <Compile Include="Model\Logger\ILogger.cs" />
+    <Compile Include="Model\Logger\Logger.cs" />
+    <Compile Include="Model\PlotManager\IPlotManager.cs" />
+    <Compile Include="Model\PlotManager\PlotManager.cs" />
+    <Compile Include="Model\DataUtils\DataUtils.cs" />
+    <Compile Include="Model\PowerSupply\MatsusadaPowerSupply.cs" />
+    <Compile Include="View\IMainView.cs" />
+    <Compile Include="View\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presenter\MainPresenter.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Presenter\ConfigurationUtils\UserInputDTO.cs" />
+    <EmbeddedResource Include="View\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config" />
+    <None Include="pA Sensor_TemporaryKey.pfx" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Voltage Profiles\DebugProfile220s.csv" />
+    <None Include="Voltage Profiles\DebugProfile34s.csv" />
+    <None Include="Voltage Profiles\DebugProfile430s.csv" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="HarfBuzzSharp">
+      <Version>7.3.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux">
+      <Version>7.3.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.macOS">
+      <Version>7.3.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Win32">
+      <Version>7.3.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="OpenTK">
+      <Version>3.1.0</Version>
+    </PackageReference>
+    <PackageReference Include="OpenTK.GLControl">
+      <Version>3.1.0</Version>
+    </PackageReference>
+    <PackageReference Include="ScottPlot">
+      <Version>5.0.55</Version>
+    </PackageReference>
+    <PackageReference Include="ScottPlot.WinForms">
+      <Version>5.0.55</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp.HarfBuzz">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp.NativeAssets.macOS">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp.NativeAssets.Win32">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp.Views.Desktop.Common">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="SkiaSharp.Views.WindowsForms">
+      <Version>2.88.9</Version>
+    </PackageReference>
+    <PackageReference Include="System.Buffers">
+      <Version>4.5.1</Version>
+    </PackageReference>
+    <PackageReference Include="System.Drawing.Common">
+      <Version>4.7.3</Version>
+    </PackageReference>
+    <PackageReference Include="System.Memory">
+      <Version>4.5.5</Version>
+    </PackageReference>
+    <PackageReference Include="System.Numerics.Vectors">
+      <Version>4.5.0</Version>
+    </PackageReference>
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe">
+      <Version>4.5.3</Version>
+    </PackageReference>
+    <PackageReference Include="System.ValueTuple">
+      <Version>4.5.0</Version>
+    </PackageReference>
+    <PackageReference Include="ZedGraph">
+      <Version>5.1.7</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="external dll\ftd2xx.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Model\Communication\PortManager\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
