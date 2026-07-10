@@ -10,7 +10,10 @@ namespace pA_Sensor.Model.Communication.Ethernet
     {
         private const int BufferSize = 256 * 1024;
         private const int SocketReceiveBufferSize = 4 * 1024 * 1024;
-        private const bool useFixedListenAddress = true;
+        // FIX: was 'true' with FixedListenAddress = 192.168.1.1, which caused
+        // the listener to fail silently on machines not assigned that IP.
+        // Binding to IPAddress.Any works on every network configuration.
+        private const bool useFixedListenAddress = false;
         private static readonly IPAddress FixedListenAddress = IPAddress.Parse("192.168.1.1");
 
         private readonly int _port;
