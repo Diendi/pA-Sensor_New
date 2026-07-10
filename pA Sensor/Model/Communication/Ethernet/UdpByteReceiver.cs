@@ -127,6 +127,15 @@ namespace pA_Sensor.Model.Communication.Ethernet
                 }
                 catch (SocketException ex) when (ex.SocketErrorCode == SocketError.TimedOut)
                 {
+                    // FIX: reset the active endpoint on timeout so the receiver
+                    // can re-lock to the sender after a transient network interruption.
+                    // Previously the stale endpoint was kept, silently dropping all
+                    // incoming packets until the application was restarted.
+                    lock (_syncRoot)
+                    {
+                        _activeRemoteEndPoint = null;
+                    }
+                    Status?.Invoke("UDP receive timeout — endpoint reset, waiting for new sender.");
                     continue;
                 }
                 catch (ObjectDisposedException) when (cancellationToken.IsCancellationRequested)
